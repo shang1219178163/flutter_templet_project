@@ -10,7 +10,6 @@ import 'package:flutter_templet_project/generated/assets.dart';
 import 'package:flutter_templet_project/util/AppRes.dart';
 
 class ContainerDemo extends StatefulWidget {
-
   const ContainerDemo({Key? key, this.title}) : super(key: key);
   final String? title;
 
@@ -64,54 +63,57 @@ class _ContainerDemoState extends State<ContainerDemo> {
         body: KeepAlive(
           keepAlive: true,
           child: CustomScrollView(
-            slivers: [
-              NSectionBox(
-                title: "EnDecorationImage - placeholder",
-                child: Container(
-                  height: 200,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Colors.blue),
-                    image: EnDecorationImage(
-                      image: CachedNetworkImageProvider(
-                        AppRes.image.urls[6],
-                        cacheKey: "${DateTime.now()}",
-                      ),
-                      placeholder: AssetImage(Assets.assetsImagesFlutter),
-                      fit: BoxFit.fill,
-                    ),
-                  ),
-                ),
-              ),
-              buildSection(),
-              buildSection1(),
-              buildGradientBorder(),
-              buildSectionDecorationImage(),
-              buildSectionEnDecorationImage(),
-              NSectionBox(
-                title: "NInnerShadow",
-                child: buildInnerShadow(),
-              ),
-              NSectionBox(
-                title: "EnBoxDecoration",
-                child: buildEnBoxDecoration(),
-              ),
-            ]
-                .map((e) => SliverToBoxAdapter(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                            decoration: BoxDecoration(
-                              border: Border.all(color: Colors.blue),
+            slivers:
+                [
+                      NSectionBox(
+                        title: "EnDecorationImage - placeholder",
+                        child: Container(
+                          height: 200,
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.blue),
+                            image: EnDecorationImage(
+                              image: CachedNetworkImageProvider(
+                                AppRes.image.urls[6],
+                                cacheKey: "${DateTime.now()}",
+                              ),
+                              placeholder: AssetImage(Assets.assetsImagesFlutter),
+                              fit: BoxFit.fill,
                             ),
-                            child: e,
                           ),
-                          Divider(height: 16),
-                        ],
+                        ),
                       ),
-                    ))
-                .toList(),
+                      buildSection(),
+                      buildSection1(),
+                      buildGradientBorder(),
+                      buildSectionDecorationImage(),
+                      buildSectionEnDecorationImage(),
+                      NSectionBox(
+                        title: "NInnerShadow",
+                        child: buildInnerShadow(),
+                      ),
+                      NSectionBox(
+                        title: "EnBoxDecoration",
+                        child: buildEnBoxDecoration(),
+                      ),
+                    ]
+                    .map(
+                      (e) => SliverToBoxAdapter(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Colors.blue),
+                              ),
+                              child: e,
+                            ),
+                            Divider(height: 16),
+                          ],
+                        ),
+                      ),
+                    )
+                    .toList(),
           ),
         ),
       ),
@@ -175,16 +177,18 @@ class _ContainerDemoState extends State<ContainerDemo> {
   Widget buildSection1() {
     return Container(
       decoration: BoxDecoration(
-          image: DecorationImage(
-        image: AssetImage(Assets.imagesImgUpdate),
-        repeat: ImageRepeat.repeat,
-        alignment: Alignment.topLeft,
-      )),
+        image: DecorationImage(
+          image: AssetImage(Assets.imagesImgUpdate),
+          repeat: ImageRepeat.repeat,
+          alignment: Alignment.topLeft,
+        ),
+      ),
       transform: Matrix4.rotationZ(.2),
       alignment: Alignment.centerRight, //卡片内文字居中
       child: Text(
         //卡片文字
-        "5.20", style: TextStyle(color: Colors.red, fontSize: 40.0),
+        "5.20",
+        style: TextStyle(color: Colors.red, fontSize: 40.0),
       ),
     );
   }
